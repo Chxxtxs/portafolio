@@ -155,7 +155,11 @@
     const grupo = (esp, n, zona, largo, color, extra = {}) => {
       const [a, b] = zona, cy = mezcla(a, b, extra.en ?? .5), cx = W * (extra.x ?? .5), dir = azar() < .5 ? -1 : 1;
       const g = { x: cx, y: cy, a: a + 40, b: b - 40, dir, t: azar() * 9 };
-      for (let i = 0; i < n; i++) peces.push({ g, esp, color, vientre: extra.vientre, ojo: extra.ojo, dx: (azar() - .5) * (extra.ancho ?? 300) * (chico ? .6 : 1), dy: (azar() - .5) * (extra.alto ?? 120), x: cx, y: cy, vx: dir, vy: 0, largo: largo * mezcla(.8, 1.15, azar()) * (chico ? .75 : 1), fase: azar() * 6, vel: extra.vel ?? 38 });
+      for (let i = 0; i < n; i++) {
+        const p = { g, esp, color, vientre: extra.vientre, ojo: extra.ojo, dx: (azar() - .5) * (extra.ancho ?? 300) * (chico ? .6 : 1), dy: (azar() - .5) * (extra.alto ?? 120), vx: dir, vy: 0, largo: largo * mezcla(.8, 1.15, azar()) * (chico ? .75 : 1), fase: azar() * 6, vel: extra.vel ?? 38 };
+        p.x = cx + p.dx; p.y = lim(cy + p.dy, g.a, g.b); // parten ya repartidos
+        peces.push(p);
+      }
     };
     const claro = "rgba(5,92,98,.3)", medio = "rgba(4,74,82,.26)", hondo = "rgba(140,232,216,.17)";
     const total = n => Math.max(1, Math.round(n * f));
